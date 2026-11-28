@@ -24,11 +24,13 @@ Não precisa instalar nada. Funciona melhor no Chrome ou no Edge, em computador.
 | H | Dia / pôr do sol / noite |
 | R | Trocar a estação do rádio (no carro) |
 | M | Liga / desliga o som |
+| I | Painel de informações (FPS, resolução, placa de vídeo) |
 
 ### Na TV (controle remoto)
 
 Abra o jogo no navegador da TV (Android TV / Google TV / Fire TV com Chrome funcionam melhor) e
-aperte **OK** na tela inicial: o jogo entra no **modo TV**, com letras maiores e o gráfico **Mínimo** (sem sombras, vendo menos longe).
+aperte **OK** na tela inicial: o jogo entra no **modo TV**, com letras maiores e o gráfico **Mínimo**: imagem em 720p, materiais simples
+(sem reflexos nem sombras), sem nuvens e vendo menos longe — várias vezes mais leve que o Baixo.
 O controle remoto só tem setas e OK, então o jogo ajuda:
 
 | Botão | A pé | Carro | Avião |
@@ -41,6 +43,7 @@ O controle remoto só tem setas e OK, então o jogo ajuda:
 | 2 ou verde | qualidade dos gráficos | | |
 | 3, amarelo ou canal ▲▼ | | trocar a rádio | |
 | 4 ou azul | liga / desliga o som | | |
+| 5 | painel de informações (FPS, resolução, placa de vídeo) | | |
 
 No carro o piloto automático mantém a velocidade. No avião o motor fica no máximo e o jogo não
 deixa o nariz subir ou descer demais; perto do chão ele segura a descida para o pouso não virar acidente.

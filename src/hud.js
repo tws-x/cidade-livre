@@ -14,7 +14,7 @@ const HELP = {
       '<b>Pilotando</b><br>RT / LT (R2 / L2) mais / menos motor<br>Stick esquerdo: ↑ ↓ nariz · ← → inclinar<br>LB / RB (L1 / R1) leme · A (✕) freio no chão<br>Acelere e puxe o stick para cima para decolar<br>Y (△) sair (parado no chão)',
   },
   tv: {
-    foot: '<b>A pé</b><br>↑ andar / correr · ↓ devagar / parar<br>← → virar<br>OK entrar em carro ou avião<br>1 / vermelho dia / noite · 2 / verde gráficos<br>4 / azul liga / desliga o som',
+    foot: '<b>A pé</b><br>↑ andar / correr · ↓ devagar / parar<br>← → virar<br>OK entrar em carro ou avião<br>1 / vermelho dia / noite · 2 / verde gráficos<br>4 / azul liga / desliga o som · 5 informações',
     car: '<b>Dirigindo</b> (piloto automático)<br>↑ acelerar · ↓ frear / ré<br>← → virar · 3 / amarelo troca a rádio<br>OK sair do carro (devagar)',
     plane:
       '<b>Pilotando</b><br>No chão: segure ↑ para acelerar e decolar · ↓ frear · ← → guiar<br>No ar: ↑ ↓ nariz · ← → curva (motor no máximo)<br>Para pousar, segure ↓ até tocar o chão e parar<br>OK sair (parado no chão)',

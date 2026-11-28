@@ -51,6 +51,7 @@ graphics.onApply = (p) => {
   world.scene.fog.near = p.lite ? 150 : 300;
   world.scene.fog.far = p.lite ? 900 : 2000;
   peds.viewDist = p.lite ? 70 : 130;
+  world.setLite(!!p.lite);
 };
 graphics.onApply({});
 
@@ -144,6 +145,9 @@ const canvasEl = graphics.renderer.domElement;
 const lockMouse = () => Promise.resolve(canvasEl.requestPointerLock?.()).catch(() => {});
 const start = document.getElementById('start');
 let started = false;
+// Painel de diagnóstico: tecla I (teclado) ou 5 (controle remoto)
+const infoEl = document.getElementById('info');
+let infoTimer = 0;
 
 // device: 'keyboard' (clique), 'tv' (OK do controle remoto) ou 'gamepad' (Start/A no controle)
 function begin(device) {
@@ -196,6 +200,11 @@ function tick(dt, render = true) {
   if (input.pressed('KeyF')) toggleVehicle();
   if (input.pressed('KeyG')) hud.toast(`Gráficos: ${graphics.cycle()}`, 1.5);
   if (input.pressed('KeyH')) hud.toast(world.toggleSky(), 1.5);
+  if (input.pressed('KeyI')) infoEl.style.display = infoEl.style.display === 'block' ? 'none' : 'block';
+  if (infoEl.style.display === 'block' && (infoTimer -= dt) <= 0) {
+    infoTimer = 0.5;
+    infoEl.textContent = graphics.describe();
+  }
   if (input.pressed('KeyM')) hud.toast(sound.toggleMute() ? '🔇 Som desligado' : '🔊 Som ligado', 1.5);
   for (const [code, dir] of [['KeyR', 1], ['RadioPrev', -1]]) {
     if (!input.pressed(code)) continue;
