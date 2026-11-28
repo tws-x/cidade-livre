@@ -26,7 +26,7 @@ function toLambert(m) {
     else l[k] = v;
   }
   // Metal escuro (vidro, cromado) refletia o céu; sem reflexo ele clareia um pouco para não virar breu
-  if (m.metalness > 0.4 && !m.map) l.color.lerp(new THREE.Color('#b4c2d0'), 0.3);
+  if ((m.metalness > 0.4 || m.isMeshPhysicalMaterial) && !m.map) l.color.lerp(new THREE.Color('#b4c2d0'), 0.3);
   // Manchas do asfalto/gramado (addMacroVariation) também funcionam no Lambert
   if (m.onBeforeCompile && m.customProgramCacheKey) {
     l.onBeforeCompile = m.onBeforeCompile;

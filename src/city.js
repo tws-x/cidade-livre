@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GRID, CELL, ROAD, SIDEWALK, BLOCK, roadCoord } from './config.js';
-import { part, box, cyl, quad, mergedMesh } from './geom.js';
+import { part, box, cyl, quad, chunkedMesh } from './geom.js';
 import { makeRng, pick } from './util.js';
 import { buildAirport, scatterCountryTrees } from './airport.js';
 import { polyHavenMaterial, ambientCgMaterial, addMacroVariation } from './assets.js';
@@ -263,16 +263,16 @@ export function buildCity(scene) {
     pools: new THREE.MeshBasicMaterial({ map: poolTexture(), color: '#8a5424', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }),
   };
   scene.add(
-    mergedMesh(L.asphalt, mats.asphalt, false, 3),
-    mergedMesh(L.marks, mats.marks, false),
-    mergedMesh(L.sidewalk, mats.sidewalk, false, 1.8),
-    mergedMesh(L.grass, mats.grass, false, 15),
-    mergedMesh(L.plain),
-    mergedMesh(L.foliage, mats.foliage),
-    mergedMesh(L.windows, mats.windows, false),
-    mergedMesh(L.metal, metalMaterial),
-    mergedMesh(L.lamps, lampMaterial, false),
-    visibleAtNight(mergedMesh(L.pools, mats.pools, false)),
+    chunkedMesh(L.asphalt, mats.asphalt, false, 3),
+    chunkedMesh(L.marks, mats.marks, false),
+    chunkedMesh(L.sidewalk, mats.sidewalk, false, 1.8),
+    chunkedMesh(L.grass, mats.grass, false, 15),
+    chunkedMesh(L.plain),
+    chunkedMesh(L.foliage, mats.foliage),
+    chunkedMesh(L.windows, mats.windows, false),
+    chunkedMesh(L.metal, metalMaterial),
+    chunkedMesh(L.lamps, lampMaterial, false),
+    visibleAtNight(chunkedMesh(L.pools, mats.pools, false)),
   );
   for (const [style, parts] of Object.entries(L.facades)) {
     if (!parts.length) continue;
@@ -280,7 +280,7 @@ export function buildCity(scene) {
     const material = photo
       ? withNightWindows(ambientCgMaterial(photo.dir), photoGlow(photo))
       : facadeMaterial(style === 'shop' ? shopTextures() : facadeTextures(style));
-    scene.add(mergedMesh(parts, material));
+    scene.add(chunkedMesh(parts, material));
   }
   return { colliders, blocks };
 }
