@@ -238,11 +238,13 @@ export async function loadAnimals(scene, colliders, parks) {
 
   return {
     list,
+    showDistance: SHOW_DISTANCE, // menor no gráfico Mínimo
     // focus: onde está o jogador; bichos longe não são desenhados nem animados
     update(dt, focus, player, playerCar) {
+      const show = this.showDistance;
       for (const a of list) {
         a.update(dt, player, playerCar);
-        a.mesh.visible = Math.abs(a.pos.x - focus.x) < SHOW_DISTANCE && Math.abs(a.pos.z - focus.z) < SHOW_DISTANCE;
+        a.mesh.visible = Math.abs(a.pos.x - focus.x) < show && Math.abs(a.pos.z - focus.z) < show;
         if (!a.mesh.visible) continue;
         a.mixer.update(dt);
         a.sync();

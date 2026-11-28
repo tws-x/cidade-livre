@@ -39,7 +39,7 @@ const KEYCODE_ALIASES = { 13: 'Enter', 23: 'Enter', 37: 'ArrowLeft', 38: 'ArrowU
 // Teclas de mídia trocam a estação do rádio ('RadioPrev' é uma tecla virtual)
 const CODE_ALIASES = { NumpadEnter: 'Enter', MediaTrackNext: 'KeyR', MediaTrackPrevious: 'RadioPrev' };
 // No controle remoto da TV, as teclas 1 e 2 também servem para dia/noite e qualidade
-const TV_DIGITS = { Digit1: 'KeyH', Numpad1: 'KeyH', Digit2: 'KeyG', Numpad2: 'KeyG', Digit3: 'KeyR', Numpad3: 'KeyR', Digit4: 'KeyM', Numpad4: 'KeyM' };
+const TV_DIGITS = { Digit1: 'KeyH', Numpad1: 'KeyH', Digit2: 'KeyG', Numpad2: 'KeyG', Digit3: 'KeyR', Numpad3: 'KeyR', Digit4: 'KeyM', Numpad4: 'KeyM', Digit5: 'KeyI', Numpad5: 'KeyI' };
 
 function codeOf(e) {
   let code = e.code || KEY_ALIASES[e.key] || KEYCODE_ALIASES[e.keyCode] || '';

@@ -51,3 +51,21 @@ export function mergedMesh(parts, material = colorMat, castShadow = true, uvScal
   mesh.receiveShadow = true;
   return mesh;
 }
+
+// Igual a mergedMesh, mas fundindo por região (quadrados de `cell` metros). Uma malha só cobrindo
+// a cidade inteira é sempre desenhada inteira; em pedaços, a câmera pula o que está atrás ou longe.
+export function chunkedMesh(parts, material = colorMat, castShadow = true, uvScale = 0, cell = 300) {
+  const groups = new Map();
+  const c = new THREE.Vector3();
+  for (const g of parts) {
+    if (!g.boundingBox) g.computeBoundingBox();
+    g.boundingBox.getCenter(c);
+    const key = `${Math.floor(c.x / cell)},${Math.floor(c.z / cell)}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(g);
+  }
+  const group = new THREE.Group();
+  for (const list of groups.values()) group.add(mergedMesh(list, material, castShadow, uvScale));
+  return group;
+}
+

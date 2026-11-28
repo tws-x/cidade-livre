@@ -19,6 +19,8 @@ const ZENITH = new THREE.Color('#2f6fc4');
 const HORIZON = new THREE.Color('#d9e6ef');
 const GROUND = new THREE.Color('#5d5f55');
 
+const LITE_AMBIENT = 3.6;
+
 // Céu de reserva em degradê, usado só enquanto o HDR carrega
 function skyDome(radius) {
   const g = new THREE.SphereGeometry(radius, 48, 24);
@@ -89,7 +91,10 @@ export function createWorld(renderer) {
   scene.add(sky);
   scene.fog = new THREE.Fog(HORIZON.clone(), 300, 2000);
 
-  scene.add(new THREE.HemisphereLight('#cfe3ff', '#5a5040', 0.2));
+  // Luz ambiente: fraca quando o céu HDR ilumina (environment); forte no gráfico Mínimo, que desliga o HDR
+  const hemi = new THREE.HemisphereLight('#cfe3ff', '#5a5040', 0.2);
+  scene.add(hemi);
+  let lite = false;
 
   // O sol acompanha o jogador para a sombra ter boa resolução onde importa
   const sun = new THREE.DirectionalLight('#fff1d6', 3);
@@ -127,7 +132,7 @@ export function createWorld(renderer) {
     // Cada céu é ajustado para um brilho médio; assim o pôr do sol não estoura e a noite fica escura
     const k = s.brightness / a.avg;
     scene.background = tex;
-    scene.environment = tex;
+    scene.environment = lite ? null : tex;
     scene.backgroundIntensity = k;
     scene.environmentIntensity = k;
     renderer.toneMappingExposure = s.exposure;
@@ -143,6 +148,7 @@ export function createWorld(renderer) {
     sky.visible = false;
     setNight(!!s.night);
     current = key;
+    applyAmbient();
   }
 
   function setSky(key) {
@@ -172,7 +178,27 @@ export function createWorld(renderer) {
     sun.target.position.copy(snapped);
   }
 
-  return { scene, camera, sun, followSun, toggleSky };
+  function applyAmbient() {
+    if (!lite || !current) {
+      hemi.color.set('#cfe3ff');
+      hemi.intensity = 0.2;
+      return;
+    }
+    // Sem o reflexo do céu, a luz ambiente vem de um "céu" na cor do horizonte, com a força calibrada pelo brilho do HDR
+    const s = SKIES[current];
+    hemi.color.copy(scene.fog.color).lerp(new THREE.Color('#ffffff'), 0.3);
+    hemi.intensity = LITE_AMBIENT * (s.brightness / 0.47) * (s.night ? 3 : 1);
+  }
+
+  // Gráfico Mínimo: sem HDR na iluminação, sem nuvens (transparentes e com muitos triângulos)
+  function setLite(on) {
+    lite = on;
+    clouds.visible = !on;
+    if (current) scene.environment = on ? null : loaded[current];
+    applyAmbient();
+  }
+
+  return { scene, camera, sun, followSun, toggleSky, setLite };
 }
 
 function createClouds() {

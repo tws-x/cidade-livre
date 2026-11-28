@@ -45,12 +45,19 @@ const hud = new Hud();
 const sound = new Sound();
 
 // Gráfico Mínimo: enxerga menos longe (menos coisas para desenhar) e só mostra pedestres por perto
+// Carros a mais de CAR_VIEW metros também somem (cada um tem ~5.500 triângulos)
+const CAR_VIEW = 140;
+let liteView = false;
 graphics.onApply = (p) => {
-  world.camera.far = p.lite ? 1000 : 4000;
+  liteView = !!p.lite;
+  world.camera.far = p.lite ? 700 : 4000;
   world.camera.updateProjectionMatrix();
-  world.scene.fog.near = p.lite ? 150 : 300;
-  world.scene.fog.far = p.lite ? 900 : 2000;
+  world.scene.fog.near = p.lite ? 120 : 300;
+  world.scene.fog.far = p.lite ? 650 : 2000;
   peds.viewDist = p.lite ? 70 : 130;
+  animals.showDistance = p.lite ? 90 : 180;
+  if (!p.lite) for (const c of traffic.cars) c.model.root.visible = true;
+  world.setLite(!!p.lite);
 };
 graphics.onApply({});
 
@@ -144,6 +151,9 @@ const canvasEl = graphics.renderer.domElement;
 const lockMouse = () => Promise.resolve(canvasEl.requestPointerLock?.()).catch(() => {});
 const start = document.getElementById('start');
 let started = false;
+// Painel de diagnóstico: tecla I (teclado) ou 5 (controle remoto)
+const infoEl = document.getElementById('info');
+let infoTimer = 0;
 
 // device: 'keyboard' (clique), 'tv' (OK do controle remoto) ou 'gamepad' (Start/A no controle)
 function begin(device) {
@@ -196,6 +206,11 @@ function tick(dt, render = true) {
   if (input.pressed('KeyF')) toggleVehicle();
   if (input.pressed('KeyG')) hud.toast(`Gráficos: ${graphics.cycle()}`, 1.5);
   if (input.pressed('KeyH')) hud.toast(world.toggleSky(), 1.5);
+  if (input.pressed('KeyI')) infoEl.style.display = infoEl.style.display === 'block' ? 'none' : 'block';
+  if (infoEl.style.display === 'block' && (infoTimer -= dt) <= 0) {
+    infoTimer = 0.5;
+    infoEl.textContent = graphics.describe();
+  }
   if (input.pressed('KeyM')) hud.toast(sound.toggleMute() ? '🔇 Som desligado' : '🔊 Som ligado', 1.5);
   for (const [code, dir] of [['KeyR', 1], ['RadioPrev', -1]]) {
     if (!input.pressed(code)) continue;
@@ -218,6 +233,10 @@ function tick(dt, render = true) {
     player.sync();
   }
   traffic.update(dt, input, city.colliders, mode === 'foot' ? [...peds.peds, player] : peds.peds);
+  if (liteView) {
+    const f = mode === 'car' ? car.pos : mode === 'plane' ? plane.pos : player.pos;
+    for (const c of traffic.cars) c.model.root.visible = c === car || (Math.abs(c.pos.x - f.x) < CAR_VIEW && Math.abs(c.pos.z - f.z) < CAR_VIEW);
+  }
   peds.update(dt, mode === 'car' ? car : null, mode === 'car' ? car.pos : mode === 'plane' ? plane.pos : player.pos);
   for (const p of planes) p.update(dt, input, city.colliders, mode === 'plane' && p === plane);
   effects.update(dt);
